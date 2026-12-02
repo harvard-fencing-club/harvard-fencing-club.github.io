@@ -23,15 +23,7 @@ window.CLUB_CONTENT = {
       "https://www.google.com/maps/search/?api=1&query=Malkin+Athletic+Center%2C+39+Holyoke+St%2C+Cambridge%2C+MA",
     sessions: [
       { day: "Tuesday", time: "7:30–9:30 PM", weekday: 2, start: "19:30", end: "21:30" },
-      {
-        day: "Thursday",
-        time: "7–10 PM",
-        weekday: 4,
-        start: "19:00",
-        end: "22:00",
-        tag: "Intercollegiate bouting (experienced fencers)",
-        label: "Open bouting",
-      },
+      { day: "Thursday", time: "7:30–9:30 PM", weekday: 4, start: "19:30", end: "21:30" },
       { day: "Sunday", time: "10:30 AM–12:30 PM", weekday: 0, start: "10:30", end: "12:30" },
     ],
   },
@@ -72,16 +64,6 @@ window.CLUB_CONTENT = {
       place: "Smith College · 9 AM–4 PM",
       description:
         "Pools to DEs at Smith’s Indoor Track and Tennis facility, the same venue as the Big One. Reach out to ask us about registration and travel!",
-    },
-    {
-      tag: "Open bouting",
-      title: "Intercollegiate bouting",
-      subtitle: "",
-      date: "",
-      repeats: "Thu",
-      place: "Thursdays · 7–10 PM",
-      description:
-        "For experienced fencers: fence against collegiate clubs from across Massachusetts. Please message to inform us before coming!",
     },
   ],
 
@@ -221,7 +203,7 @@ window.CLUB_CONTENT = {
     {
       question: "I’ve never fenced. Can I come?",
       answer:
-        "Of course! Show up to Tuesday or Sunday practice, and we'll give you all the equipment and training you need!",
+        "Of course! Show up to any practice, and we'll give you all the equipment and training you need!",
     },
     {
       question: "Do I need my own equipment?",

@@ -71,10 +71,10 @@
     if (!soonest) return;
     const { session, days, live, start, end } = soonest;
     const what = session.label || "Practice";
-    const dayName = days === 0 ? "Today" : days === 1 ? "Tomorrow" : session.day;
+    const when = days === 0 ? "today" : days === 1 ? "tomorrow" : `on ${session.day}`;
     $("#next-text").textContent = live
-      ? `${what} on now · until ${clock(end)}`
-      : `Next ${what.toLowerCase()} · ${dayName} at ${clock(start)}`;
+      ? `${what} on now until ${clock(end)}!`
+      : `Next ${what.toLowerCase()} ${when} at ${clock(start)}!`;
     $("#next-badge").classList.toggle("is-later", !live);
     $("#next-badge").hidden = false;
     rows.forEach((row, i) => row.classList.toggle("is-next", i === soonest.i));
