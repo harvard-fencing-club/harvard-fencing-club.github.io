@@ -12,6 +12,9 @@
     const parts = Object.fromEntries(
       new Intl.DateTimeFormat("en-US", {
         timeZone: "America/New_York",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
         weekday: "short",
         hour: "numeric",
         minute: "numeric",
@@ -23,8 +26,12 @@
     return {
       weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday),
       minutes: Number(parts.hour) * 60 + Number(parts.minute),
+      ymd: [Number(parts.year), Number(parts.month), Number(parts.day)],
     };
   };
+  // YYYY-MM-DD of the day `days` after Cambridge's today.
+  const dateIn = (now, days) =>
+    new Date(Date.UTC(now.ymd[0], now.ymd[1] - 1, now.ymd[2] + days)).toISOString().slice(0, 10);
   const toMinutes = (hhmm) => {
     const [h, m] = String(hhmm).split(":").map(Number);
     return h * 60 + (m || 0);
@@ -35,7 +42,10 @@
     return `${h % 12 || 12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h < 12 ? "AM" : "PM"}`;
   };
 
-  const sessions = content.practice.sessions;
+  // Between lastPractice (only that weekday's practice runs that week) and resumeDate the
+  // badge shows breakNote and no day is highlighted. Afterwards the schedule is as usual.
+  const { sessions, lastPractice, resumeDate, breakNote } = content.practice;
+  const lastDay = lastPractice ? new Date(`${lastPractice}T12:00:00Z`).getUTCDay() : -1;
   const rows = sessions.map((session) =>
     make(
       "li",
@@ -57,9 +67,12 @@
 
   function updateNextPractice() {
     const now = cambridgeNow();
+    const today = dateIn(now, 0);
+    const lastWeek = Boolean(lastPractice) && today <= lastPractice;
+    const isOff = (session) => lastWeek && session.weekday !== lastDay;
     let soonest = null;
     sessions.forEach((session, i) => {
-      if (!Number.isInteger(session.weekday) || !session.start) return;
+      if (!Number.isInteger(session.weekday) || !session.start || isOff(session)) return;
       const start = toMinutes(session.start),
         end = toMinutes(session.end || session.start);
       let days = (session.weekday - now.weekday + 7) % 7;
@@ -70,14 +83,19 @@
     });
     if (!soonest) return;
     const { session, days, live, start, end } = soonest;
-    const what = session.label || "Practice";
+    const date = dateIn(now, days);
+    const onBreak = Boolean(lastPractice) && date > lastPractice && (!resumeDate || today < resumeDate);
+    const isLast = date === lastPractice;
+    const what = isLast ? "Last practice" : session.label || "Practice";
     const when = days === 0 ? "today" : days === 1 ? "tomorrow" : `on ${session.day}`;
-    $("#next-text").textContent = live
-      ? `${what} on now until ${clock(end)}!`
-      : `Next ${what.toLowerCase()} ${when} at ${clock(start)}!`;
-    $("#next-badge").classList.toggle("is-later", !live);
+    $("#next-text").textContent = onBreak
+      ? breakNote || "On break"
+      : live
+        ? `${what}${isLast ? " is" : ""} on now until ${clock(end)}!`
+        : `${isLast ? what : `Next ${what.toLowerCase()}`} ${when} at ${clock(start)}!`;
+    $("#next-badge").classList.toggle("is-later", onBreak || !live);
     $("#next-badge").hidden = false;
-    rows.forEach((row, i) => row.classList.toggle("is-next", i === soonest.i));
+    rows.forEach((row, i) => row.classList.toggle("is-next", !onBreak && i === soonest.i));
   }
   updateNextPractice();
   window.setInterval(updateNextPractice, 60000);

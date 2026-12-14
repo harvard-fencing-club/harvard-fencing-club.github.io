@@ -35,11 +35,8 @@
   }
 
   function eventCard(event) {
-    const { tile, hasDate, isPast } = dateTile(event);
-    const weekday = hasDate
-      ? new Date(`${event.date}T12:00:00`).toLocaleString("en-US", { weekday: "long" })
-      : "";
-    const details = [event.subtitle, weekday, event.place].filter(Boolean).join(" · ");
+    const { tile } = dateTile(event);
+    const details = [event.subtitle, event.place].filter(Boolean).join(" · ");
     const href = safeUrl(event.href);
     const link = href
       ? make("a", { className: "event-link", href }, event.linkLabel || "Find out more", " ↗")
@@ -55,7 +52,7 @@
         make("p", { className: "label event-tag" }, event.tag),
         make("h2", {}, event.title),
         make("p", { className: "event-sub" }, details),
-        make("p", { className: "event-desc" }, event.description),
+        event.description ? make("p", { className: "event-desc" }, event.description) : "",
         link,
       ),
     );
@@ -73,6 +70,6 @@
     $("#past-list").hidden = $("#past-title").hidden = false;
   }
   if (!upcoming.length)
-    list.append(make("p", {}, "New events are on the way — check Instagram for the latest."));
+    list.append(make("p", {}, "New events will come soon!"));
   fillPhotos($("#event-photos"), content.eventPhotos, 2);
 })();

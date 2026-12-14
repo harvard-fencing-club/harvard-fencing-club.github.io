@@ -17,7 +17,12 @@ window.CLUB_CONTENT = {
   // weekday: 0 = Sunday … 6 = Saturday. start/end are 24-hour Cambridge time
   // and power the live "next practice" badge on the home page.
   // Optional tag shows under the day; optional label replaces "practice" in the badge.
+  // lastPractice (YYYY-MM-DD): the last practice before a break; other days are off that week.
+  // Until resumeDate the badge shows breakNote and no day is highlighted.
   practice: {
+    lastPractice: "2026-12-17",
+    resumeDate: "2027-01-25",
+    breakNote: "Back after winter break, date TBD",
     location: "Location: MAC · Fencing Room 1 · 3rd floor",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Malkin+Athletic+Center%2C+39+Holyoke+St%2C+Cambridge%2C+MA",
@@ -52,8 +57,7 @@ window.CLUB_CONTENT = {
       subtitle: "NEIFC Fall Invitational",
       date: "2026-11-01",
       place: "Smith College",
-      description:
-        "The New England Intercollegiate Fencing Conference’s fall invitational.",
+      description: "The New England Intercollegiate Fencing Conference’s fall invitational.",
       href: "https://www.neifc.org/big-one",
       linkLabel: "Tournament details",
     },
@@ -61,9 +65,7 @@ window.CLUB_CONTENT = {
       tag: "Competition",
       title: "Smith Winter Invitational",
       date: "2026-12-05",
-      place: "Smith College · 9 AM–4 PM",
-      description:
-        "Pools to DEs at Smith’s Indoor Track and Tennis facility, the same venue as the Big One. Reach out to ask us about registration and travel!",
+      place: "Smith College",
     },
   ],
 
